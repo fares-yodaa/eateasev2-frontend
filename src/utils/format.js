@@ -10,6 +10,16 @@ export const amount = (quantity, unit) => {
 export const DAY_NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 export const dayName = (i) => DAY_NAMES[i % 7] + (i >= 7 ? ' (wk 2)' : '');
 export const fmtDate = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+// '2026-12-21' -> '21 Dec', without shifting the day in other time zones
+export const fmtWeek = (day) => new Date(day + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+// Round axis numbers for a chart that starts at 0: 43 -> { max: 60, ticks: [0, 20, 40, 60] }
+export function niceScale(highest, steps = 4) {
+  const rough = Math.max(highest, 1) / steps;
+  const power = 10 ** Math.floor(Math.log10(rough));
+  const step = [1, 2, 5, 10].find((n) => n * power >= rough) * power;
+  const count = Math.ceil(highest / step) || 1;
+  return { max: count * step, ticks: Array.from({ length: count + 1 }, (_, i) => Math.round(i * step * 100) / 100) };
+}
 export const timeAgo = (d) => {
   const s = (Date.now() - new Date(d).getTime()) / 1000;
   if (s < 3600) return Math.max(1, Math.round(s / 60)) + ' min ago';
