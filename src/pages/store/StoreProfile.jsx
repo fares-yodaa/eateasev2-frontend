@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { api } from '../../api/client.js';
 import { useAuth } from '../../context/AuthContext.jsx';
-import { Field, Spinner, Tag } from '../../components/ui.jsx';
+import { Field, Spinner, ErrorBox, Tag } from '../../components/ui.jsx';
 import { useToast } from '../../components/Toast.jsx';
 import StoreBanner from './StoreBanner.jsx';
 
@@ -10,7 +10,18 @@ export default function StoreProfile() {
   const notify = useToast();
   const [form, setForm] = useState(null);
   const [errors, setErrors] = useState({});
-  useEffect(() => { api('/my-store').then((d) => setForm({ ...d.store, address: d.store.address || '', phone: d.store.phone || '' })); }, []);
+  const [loadError, setLoadError] = useState(null);
+  const load = useCallback(async () => {
+    try {
+      const { store } = await api('/my-store');
+      setForm({ ...store, address: store.address || '', phone: store.phone || '' });
+      setLoadError(null);
+    } catch (err) {
+      setLoadError(err);
+    }
+  }, []);
+  useEffect(() => { load(); }, [load]);
+  if (loadError) return <div className="container page-pad"><ErrorBox error={loadError} onRetry={load} /></div>;
   if (!form) return <Spinner />;
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
   const save = async (ev) => {
