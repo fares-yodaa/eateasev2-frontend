@@ -236,6 +236,7 @@ input:disabled { background: var(--soft); color: var(--mute); }
 .swap-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
 .swap-list li > div:first-child { display: flex; flex-direction: column; }
 .swap-list li > div.row { flex-direction: row; align-items: center; }
+.swap-list li.store-unavailable { background: var(--soft); }
 .swap-side { display: flex; align-items: center; gap: 10px; }
 .thumb { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; }
 .print-only { display: none; }

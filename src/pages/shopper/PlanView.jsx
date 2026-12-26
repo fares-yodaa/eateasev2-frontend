@@ -4,6 +4,7 @@ import { api, download } from '../../api/client.js';
 import { useApi } from '../../hooks/useApi.js';
 import { Spinner, ErrorBox, BudgetBar, Tag, Modal, Metric } from '../../components/ui.jsx';
 import { useToast } from '../../components/Toast.jsx';
+import CompareStores from './CompareStores.jsx';
 import { jd, dayName, cap, fmtDate } from '../../utils/format.js';
 
 export default function PlanView() {
@@ -14,6 +15,7 @@ export default function PlanView() {
   const [tab, setTab] = useState('meals');
   const [swap, setSwap] = useState(null); // { meal, options, loading }
   const [busy, setBusy] = useState(false);
+  const [comparing, setComparing] = useState(false);
   const plan = data?.plan;
 
   const days = useMemo(() => {
@@ -115,6 +117,7 @@ export default function PlanView() {
           <p className="muted">{plan.supermarket.name} · {plan.supermarket.branch} · {plan.householdSize} people · {plan.preferences.diet === 'none' ? 'Halal' : cap(plan.preferences.diet)}{plan.preferences.allergies?.length ? ' · No ' + plan.preferences.allergies.join(', ') : ''} · {fmtDate(plan.createdAt)}</p>
         </div>
         <div className="row gap wrap no-print">
+          <button className="btn btn-ghost" onClick={() => setComparing(true)}>Compare supermarkets</button>
           <button className="btn btn-ghost" onClick={downloadPdf}>Download PDF</button>
           <button className="btn btn-ghost" onClick={() => { setTab('list'); setTimeout(() => window.print(), 50); }}>Print list</button>
           <button className="btn btn-ghost" onClick={archive}>{plan.status === 'active' ? 'Archive' : 'Restore'}</button>
@@ -186,6 +189,18 @@ export default function PlanView() {
           ))}
           <div className="list-total"><span>Total</span><strong>{jd(plan.total)}</strong></div>
         </div>
+      )}
+
+      {comparing && (
+        <CompareStores
+          plan={plan}
+          onClose={() => setComparing(false)}
+          onMoved={(moved) => {
+            setData({ plan: moved });
+            setComparing(false);
+            notify('Plan moved to ' + moved.supermarket.name + '. New total ' + jd(moved.total));
+          }}
+        />
       )}
 
       {swap && (

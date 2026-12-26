@@ -34,6 +34,7 @@ Demo accounts (password `Password123!`): `lina@example.com` (shopper), `manager@
 - Budget-too-low screen with one-click fixes (use the minimum budget, fewer meals, change store)
 - Plan page: totals, per-person-per-day cost, budget bar, smart savings applied, meals by day, leftovers
 - Meal swap modal with cheaper alternatives and the new total for each
+- Compare supermarkets: the same meals priced at every store, cheapest first, with a button to move the plan
 - Shopping list grouped by aisle with check-off, print and PDF download
 - Saved plans history with filters, archive / restore, regenerate, delete
 - Recipe detail priced at your supermarket, save to favourites
