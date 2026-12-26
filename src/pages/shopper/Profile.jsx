@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { api } from '../../api/client.js';
+import { api, tokenStore } from '../../api/client.js';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { Field, Chips, Spinner, ErrorBox } from '../../components/ui.jsx';
 import { useToast } from '../../components/Toast.jsx';
@@ -78,9 +78,10 @@ export default function Profile() {
     if (Object.keys(e).length) return;
     setSaving(true);
     try {
-      await api('/auth/password', { method: 'PUT', body: { currentPassword: pw.currentPassword, newPassword: pw.newPassword } });
+      const { token } = await api('/auth/password', { method: 'PUT', body: { currentPassword: pw.currentPassword, newPassword: pw.newPassword } });
+      tokenStore.set(token); // the old token stops working
       setPw({ currentPassword: '', newPassword: '', confirm: '' });
-      notify('Password changed');
+      notify('Password changed. Other devices are signed out');
     } catch (err) {
       setErrors({ currentPassword: err.message });
     } finally {
