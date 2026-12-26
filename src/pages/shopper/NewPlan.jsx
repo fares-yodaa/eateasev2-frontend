@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../../api/client.js';
 import { Field, Chips, Spinner, ErrorBox } from '../../components/ui.jsx';
 import { useToast } from '../../components/Toast.jsx';
@@ -15,6 +15,8 @@ export default function NewPlan() {
   const [step, setStep] = useState(0);
   const [form, setForm] = useState(DEFAULTS);
   const [stores, setStores] = useState([]);
+  const [kitchenCount, setKitchenCount] = useState(0);
+  const [useKitchen, setUseKitchen] = useState(true);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(null);
   const [errors, setErrors] = useState({});
@@ -24,9 +26,10 @@ export default function NewPlan() {
   const [dislikeInput, setDislikeInput] = useState('');
 
   useEffect(() => {
-    Promise.all([api('/supermarkets'), api('/preferences')])
-      .then(([s, p]) => {
+    Promise.all([api('/supermarkets'), api('/preferences'), api('/kitchen')])
+      .then(([s, p, k]) => {
         setStores(s.supermarkets);
+        setKitchenCount(k.items.length);
         const prefs = p.preferences || {};
         setForm((f) => ({ ...f, ...Object.fromEntries(Object.entries(prefs).filter(([, v]) => v !== null)), supermarketId: prefs.supermarketId || s.supermarkets[0]?.id || '' }));
       })
@@ -52,7 +55,7 @@ export default function NewPlan() {
   const next = () => validateStep() && setStep(step + 1);
 
   const generate = async (override = {}) => {
-    const body = { ...form, ...override, budget: Number(override.budget ?? form.budget), supermarketId: Number(form.supermarketId) };
+    const body = { ...form, ...override, budget: Number(override.budget ?? form.budget), supermarketId: Number(form.supermarketId), useKitchen: useKitchen && kitchenCount > 0 };
     setGenerating(true);
     setTooLow(null);
     setServerError(null);
@@ -140,6 +143,14 @@ export default function NewPlan() {
           </div>
           <div className="q"><h3>8. Is cooking extra for leftovers OK?</h3>
             <Chips options={[{ value: true, label: 'Yes, cook once eat twice' }, { value: false, label: 'No' }]} value={form.leftovers} onChange={set('leftovers')} />
+          </div>
+          <div className="q"><h3>Food you already have</h3>
+            {kitchenCount > 0 ? (
+              <label className="check">
+                <input type="checkbox" checked={useKitchen} onChange={(e) => setUseKitchen(e.target.checked)} />
+                Use the {kitchenCount} {kitchenCount === 1 ? 'item' : 'items'} in my kitchen first
+              </label>
+            ) : <p className="muted">Your kitchen is empty. <Link to="/kitchen">Add food you have at home</Link> to spend less.</p>}
           </div>
           <div className="row between">
             <button className="btn btn-ghost" onClick={() => setStep(0)}>Back</button>

@@ -4,7 +4,7 @@ import { useAuth, homeFor } from '../context/AuthContext.jsx';
 import { Logo } from './ui.jsx';
 
 const NAV = {
-  shopper: [['/plans/new', 'New plan'], ['/plans', 'My plans'], ['/discover', 'Discover'], ['/profile', 'Profile']],
+  shopper: [['/plans/new', 'New plan'], ['/plans', 'My plans'], ['/kitchen', 'My kitchen'], ['/discover', 'Discover'], ['/profile', 'Profile']],
   supermarket: [['/store/inventory', 'Inventory'], ['/store/products/new', 'Add product'], ['/store/insights', 'Insights'], ['/store/profile', 'Store profile']],
   admin: [['/admin', 'Dashboard'], ['/admin/supermarkets', 'Supermarkets'], ['/admin/users', 'Users'], ['/admin/recipes', 'Recipes']],
 };

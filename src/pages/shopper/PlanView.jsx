@@ -5,7 +5,7 @@ import { useApi } from '../../hooks/useApi.js';
 import { Spinner, ErrorBox, BudgetBar, Tag, Modal, Metric } from '../../components/ui.jsx';
 import { useToast } from '../../components/Toast.jsx';
 import CompareStores from './CompareStores.jsx';
-import { jd, dayName, cap, fmtDate } from '../../utils/format.js';
+import { jd, amount, dayName, cap, fmtDate } from '../../utils/format.js';
 
 export default function PlanView() {
   const { id } = useParams();
@@ -90,6 +90,19 @@ export default function PlanView() {
     }
   };
 
+  const takeFood = async () => {
+    if (!window.confirm('Take this food out of your kitchen? After that you can no longer swap meals or change the supermarket in this plan.')) return;
+    setBusy(true);
+    try {
+      setData(await api('/plans/' + plan.id + '/take-from-kitchen', { method: 'POST' }));
+      notify('Your kitchen is up to date');
+    } catch (err) {
+      notify(err.message, 'error');
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const archive = async () => {
     try {
       const res = await api('/plans/' + plan.id, { method: 'PATCH', body: { status: plan.status === 'active' ? 'archived' : 'active' } });
@@ -117,7 +130,7 @@ export default function PlanView() {
           <p className="muted">{plan.supermarket.name} · {plan.supermarket.branch} · {plan.householdSize} people · {plan.preferences.diet === 'none' ? 'Halal' : cap(plan.preferences.diet)}{plan.preferences.allergies?.length ? ' · No ' + plan.preferences.allergies.join(', ') : ''} · {fmtDate(plan.createdAt)}</p>
         </div>
         <div className="row gap wrap no-print">
-          <button className="btn btn-ghost" onClick={() => setComparing(true)}>Compare supermarkets</button>
+          <button className="btn btn-ghost" onClick={() => setComparing(true)} disabled={!!plan.kitchen.takenAt}>Compare supermarkets</button>
           <button className="btn btn-ghost" onClick={downloadPdf}>Download PDF</button>
           <button className="btn btn-ghost" onClick={() => { setTab('list'); setTimeout(() => window.print(), 50); }}>Print list</button>
           <button className="btn btn-ghost" onClick={archive}>{plan.status === 'active' ? 'Archive' : 'Restore'}</button>
@@ -137,6 +150,16 @@ export default function PlanView() {
         <div className="alert alert-info no-print">
           <strong>Smart savings applied:</strong>{' '}
           {subs.map((s) => s.from + ' → ' + s.to + ' (saves ' + jd(s.saves) + ')').join(' · ')}
+        </div>
+      )}
+
+      {plan.kitchen.used.length > 0 && (
+        <div className="alert alert-kitchen no-print">
+          <span>
+            <strong>From your kitchen{plan.kitchen.saves > 0 ? ' (saves ' + jd(plan.kitchen.saves) + ')' : ''}:</strong>{' '}
+            {plan.kitchen.used.map((k) => k.name + ' ' + amount(k.quantity, k.unit)).join(' · ')}
+          </span>
+          {plan.kitchen.takenAt ? <Tag tone="good">Taken out</Tag> : <button className="btn btn-ghost btn-sm" disabled={busy} onClick={takeFood}>I&apos;ve used this food</button>}
         </div>
       )}
 
@@ -160,7 +183,7 @@ export default function PlanView() {
                   </div>
                   <div className="meal-side">
                     <span className="meal-cost">{m.isLeftover ? 'JD 0.00' : jd(m.cost)}</span>
-                    {!m.isLeftover && <button className="link-btn" onClick={() => openSwap(m)}>Swap</button>}
+                    {!m.isLeftover && !plan.kitchen.takenAt && <button className="link-btn" onClick={() => openSwap(m)}>Swap</button>}
                   </div>
                 </div>
               ))}
@@ -187,6 +210,15 @@ export default function PlanView() {
               ))}
             </div>
           ))}
+          {plan.shoppingList.length === 0 && <p className="muted">Nothing to buy. Everything is already in your kitchen.</p>}
+          {plan.kitchen.used.length > 0 && (
+            <div className="list-group">
+              <h4>Already in your kitchen</h4>
+              {plan.kitchen.used.map((k) => (
+                <div key={k.ingredientId} className="kitchen-item"><span className="grow">{k.name}</span><span className="muted">{amount(k.quantity, k.unit)}</span></div>
+              ))}
+            </div>
+          )}
           <div className="list-total"><span>Total</span><strong>{jd(plan.total)}</strong></div>
         </div>
       )}
