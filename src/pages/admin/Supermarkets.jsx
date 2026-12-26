@@ -26,9 +26,13 @@ export default function Supermarkets() {
   };
   const remove = async (s) => {
     if (!window.confirm('Delete ' + s.name + ' (' + s.branch + ') and all its products?')) return;
-    await api('/admin/supermarkets/' + s.id, { method: 'DELETE' });
-    notify('Supermarket deleted');
-    reload();
+    try {
+      await api('/admin/supermarkets/' + s.id, { method: 'DELETE' });
+      notify('Supermarket deleted');
+      reload();
+    } catch (err) {
+      notify(err.message, 'error');
+    }
   };
   const create = async (ev) => {
     ev.preventDefault();

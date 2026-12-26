@@ -17,9 +17,13 @@ export default function Recipes() {
   const [busy, setBusy] = useState(false);
 
   const togglePublish = async (r) => {
-    await api('/recipes/' + r.id, { method: 'PATCH', body: { isPublished: !r.isPublished } });
-    notify(r.isPublished ? 'Recipe unpublished' : 'Recipe published');
-    reload();
+    try {
+      await api('/recipes/' + r.id, { method: 'PATCH', body: { isPublished: !r.isPublished } });
+      notify(r.isPublished ? 'Recipe unpublished' : 'Recipe published');
+      reload();
+    } catch (err) {
+      notify(err.message, 'error'); // 409 when an imported draft still has unmatched ingredients
+    }
   };
   const remove = async (r) => {
     if (!window.confirm('Delete ' + r.title + '?')) return;

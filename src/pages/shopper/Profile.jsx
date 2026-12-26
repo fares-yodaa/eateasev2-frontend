@@ -90,9 +90,13 @@ export default function Profile() {
 
   const deleteAccount = async () => {
     if (!window.confirm('Delete your account and all your plans? This cannot be undone.')) return;
-    await api('/auth/me', { method: 'DELETE' });
-    logout();
-    navigate('/');
+    try {
+      await api('/auth/me', { method: 'DELETE' });
+      logout();
+      navigate('/');
+    } catch (err) {
+      notify(err.message, 'error');
+    }
   };
 
   if (error) return <div className="container page-pad"><ErrorBox error={error} /></div>;

@@ -89,9 +89,21 @@ export default function PlanView() {
   };
 
   const archive = async () => {
-    const res = await api('/plans/' + plan.id, { method: 'PATCH', body: { status: plan.status === 'active' ? 'archived' : 'active' } });
-    setData(res);
-    notify(res.plan.status === 'archived' ? 'Plan archived' : 'Plan restored');
+    try {
+      const res = await api('/plans/' + plan.id, { method: 'PATCH', body: { status: plan.status === 'active' ? 'archived' : 'active' } });
+      setData(res);
+      notify(res.plan.status === 'archived' ? 'Plan archived' : 'Plan restored');
+    } catch (err) {
+      notify(err.message, 'error');
+    }
+  };
+
+  const downloadPdf = async () => {
+    try {
+      await download('/plans/' + plan.id + '/pdf', 'eatease-plan-' + plan.id + '.pdf');
+    } catch (err) {
+      notify(err.message, 'error');
+    }
   };
 
   return (
@@ -103,7 +115,7 @@ export default function PlanView() {
           <p className="muted">{plan.supermarket.name} · {plan.supermarket.branch} · {plan.householdSize} people · {plan.preferences.diet === 'none' ? 'Halal' : cap(plan.preferences.diet)}{plan.preferences.allergies?.length ? ' · No ' + plan.preferences.allergies.join(', ') : ''} · {fmtDate(plan.createdAt)}</p>
         </div>
         <div className="row gap wrap no-print">
-          <button className="btn btn-ghost" onClick={() => download('/plans/' + plan.id + '/pdf', 'eatease-plan-' + plan.id + '.pdf')}>Download PDF</button>
+          <button className="btn btn-ghost" onClick={downloadPdf}>Download PDF</button>
           <button className="btn btn-ghost" onClick={() => { setTab('list'); setTimeout(() => window.print(), 50); }}>Print list</button>
           <button className="btn btn-ghost" onClick={archive}>{plan.status === 'active' ? 'Archive' : 'Restore'}</button>
           <button className="btn btn-primary" onClick={regenerate} disabled={busy}>Regenerate</button>
