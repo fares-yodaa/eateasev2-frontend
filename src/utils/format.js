@@ -1,4 +1,12 @@
 export const jd = (n) => 'JD ' + (Number(n) || 0).toFixed(2);
+export const UNIT_NAMES = { g: 'grams', ml: 'millilitres', pc: 'pieces' };
+// 1500 g -> 1.5 kg, 250 ml -> 250 ml, 1 pc -> 1 piece
+export const amount = (quantity, unit) => {
+  const n = Number(quantity) || 0;
+  if (unit === 'pc') return Math.round(n * 100) / 100 + (n === 1 ? ' piece' : ' pieces');
+  if (n >= 1000) return Math.round(n / 10) / 100 + (unit === 'ml' ? ' L' : ' kg');
+  return Math.round(n) + ' ' + unit;
+};
 export const DAY_NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 export const dayName = (i) => DAY_NAMES[i % 7] + (i >= 7 ? ' (wk 2)' : '');
 export const fmtDate = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });

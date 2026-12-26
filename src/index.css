@@ -241,6 +241,14 @@ input:disabled { background: var(--soft); color: var(--mute); }
 .thumb { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; }
 .print-only { display: none; }
 
+/* kitchen */
+.alert-kitchen { background: var(--good-bg); color: var(--ink); }
+.kitchen-form { display: grid; grid-template-columns: 1fr 180px auto; gap: 12px; align-items: start; margin-bottom: 16px; }
+.kitchen-form .field { margin: 0; }
+.kitchen-form .btn { margin-top: 27px; }
+.kitchen-group { margin-bottom: 12px; padding-top: 18px; }
+.kitchen-item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--soft); }
+
 /* saved plans */
 .plan-card { display: flex; flex-direction: column; gap: 10px; }
 .plan-card h3 { margin-bottom: 2px; }
@@ -325,6 +333,8 @@ input:disabled { background: var(--soft); color: var(--mute); }
   .settings-nav { flex-direction: row; overflow-x: auto; }
   .settings-nav button { white-space: nowrap; }
   .days { grid-template-columns: 1fr; }
+  .kitchen-form { grid-template-columns: minmax(0, 1fr); }
+  .kitchen-form .btn { margin-top: 0; }
   .form-card, .settings-main { padding: 20px; }
   .seg { min-width: 0; width: 100%; }
   .page-head .btn { flex: 1; }

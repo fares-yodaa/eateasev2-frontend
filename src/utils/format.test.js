@@ -1,11 +1,18 @@
 import { describe, it, expect } from 'vitest';
-import { jd, pct, dayName, validatePassword, validEmail } from './format.js';
+import { jd, amount, pct, dayName, validatePassword, validEmail } from './format.js';
 
 describe('format helpers', () => {
   it('formats JOD amounts', () => {
     expect(jd(3.2)).toBe('JD 3.20');
     expect(jd('12.345')).toBe('JD 12.35');
     expect(jd(undefined)).toBe('JD 0.00');
+  });
+  it('shows amounts in readable units', () => {
+    expect(amount(1500, 'g')).toBe('1.5 kg');
+    expect(amount(250, 'ml')).toBe('250 ml');
+    expect(amount(1000, 'ml')).toBe('1 L');
+    expect(amount(1, 'pc')).toBe('1 piece');
+    expect(amount(2.5, 'pc')).toBe('2.5 pieces');
   });
   it('caps percentages at 100', () => {
     expect(pct(50, 200)).toBe(25);

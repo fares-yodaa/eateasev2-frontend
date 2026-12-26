@@ -34,6 +34,7 @@ Demo accounts (password `Password123!`): `lina@example.com` (shopper), `manager@
 - Budget-too-low screen with one-click fixes (use the minimum budget, fewer meals, change store)
 - Plan page: totals, per-person-per-day cost, budget bar, smart savings applied, meals by day, leftovers
 - Meal swap modal with cheaper alternatives and the new total for each
+- My kitchen: food at home is used first in new plans and left off the shopping list, with the money it saved shown on the plan
 - Compare supermarkets: the same meals priced at every store, cheapest first, with a button to move the plan
 - Shopping list grouped by aisle with check-off, print and PDF download
 - Saved plans history with filters, archive / restore, regenerate, delete
@@ -66,6 +67,7 @@ Demo accounts (password `Password123!`): `lina@example.com` (shopper), `manager@
 | /plans | shopper | Saved plans |
 | /plans/:id | shopper | Meal plan + shopping list |
 | /recipes/:id | shopper, admin | Recipe detail |
+| /kitchen | shopper | My kitchen |
 | /discover | shopper | TheMealDB recipes |
 | /profile | shopper | Profile & preferences |
 | /store/inventory, /store/products/new, /store/products/:id, /store/insights, /store/profile | supermarket | Store portal |
@@ -80,7 +82,7 @@ src/
   hooks/useApi.js        GET + loading/error state
   components/            Layout (header/nav), ProtectedRoute, Toast, ui (Field, Chips, Modal, charts…)
   pages/                 Landing, Login, Register, NotFound
-  pages/shopper/         NewPlan, PlanView, SavedPlans, RecipeDetail, Discover, Profile
+  pages/shopper/         NewPlan, PlanView, SavedPlans, Kitchen, CompareStores, RecipeDetail, Discover, Profile
   pages/store/           Inventory, ProductForm, StoreProfile, Insights
   pages/admin/           Dashboard, Supermarkets, Users, Recipes, RecipeForm
   utils/format.js        JOD formatting, dates, validation helpers

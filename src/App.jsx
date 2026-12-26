@@ -10,6 +10,7 @@ import PlanView from './pages/shopper/PlanView.jsx';
 import SavedPlans from './pages/shopper/SavedPlans.jsx';
 import RecipeDetail from './pages/shopper/RecipeDetail.jsx';
 import Discover from './pages/shopper/Discover.jsx';
+import Kitchen from './pages/shopper/Kitchen.jsx';
 import Profile from './pages/shopper/Profile.jsx';
 import Inventory from './pages/store/Inventory.jsx';
 import ProductForm from './pages/store/ProductForm.jsx';
@@ -33,6 +34,7 @@ export default function App() {
           <Route path="/plans/new" element={<NewPlan />} />
           <Route path="/plans" element={<SavedPlans />} />
           <Route path="/plans/:id" element={<PlanView />} />
+          <Route path="/kitchen" element={<Kitchen />} />
           <Route path="/discover" element={<Discover />} />
           <Route path="/profile" element={<Profile />} />
         </Route>
