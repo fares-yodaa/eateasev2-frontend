@@ -66,14 +66,14 @@ export default function RecipeForm() {
       <form className="card form-card" onSubmit={submit} noValidate>
         <h1>{id ? 'Edit recipe' : 'New recipe'}</h1>
         <div className="grid-2">
-          <Field label="Title" error={errors.title}><input value={form.title} onChange={set('title')} /></Field>
-          <Field label="Cuisine"><input value={form.cuisine} onChange={set('cuisine')} /></Field>
-          <Field label="Prep time (min)" error={errors.prepMinutes}><input type="number" value={form.prepMinutes} onChange={set('prepMinutes')} /></Field>
-          <Field label="Servings (quantities are for this many)"><input type="number" value={form.servings} onChange={set('servings')} /></Field>
+          <Field label="Title" htmlFor="title" error={errors.title}><input id="title" value={form.title} onChange={set('title')} /></Field>
+          <Field label="Cuisine" htmlFor="cuisine"><input id="cuisine" value={form.cuisine} onChange={set('cuisine')} /></Field>
+          <Field label="Prep time (min)" htmlFor="prep" error={errors.prepMinutes}><input id="prep" type="number" value={form.prepMinutes} onChange={set('prepMinutes')} /></Field>
+          <Field label="Servings (quantities are for this many)" htmlFor="servings"><input id="servings" type="number" value={form.servings} onChange={set('servings')} /></Field>
         </div>
         <Field label="Meal type"><Chips options={[{ value: 'breakfast', label: 'Breakfast' }, { value: 'main', label: 'Lunch / dinner' }]} value={form.mealType} onChange={set('mealType')} /></Field>
-        <Field label="Description"><textarea rows="2" value={form.description} onChange={set('description')} /></Field>
-        <Field label="Image URL (optional)" error={errors.imageUrl}><input value={form.imageUrl} onChange={set('imageUrl')} /></Field>
+        <Field label="Description" htmlFor="description"><textarea id="description" rows="2" value={form.description} onChange={set('description')} /></Field>
+        <Field label="Image URL (optional)" htmlFor="imageUrl" error={errors.imageUrl}><input id="imageUrl" value={form.imageUrl} onChange={set('imageUrl')} /></Field>
 
         <h3>Ingredients</h3>
         {errors.ingredients && <p className="field-error">{errors.ingredients}</p>}

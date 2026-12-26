@@ -56,7 +56,7 @@ export default function Login() {
           <summary>Demo accounts</summary>
           <p className="small muted">Password for all: <code>Password123!</code></p>
           <div className="chips">
-            {[['Shopper', 'lina@example.com'], ['Supermarket', 'manager@carrefour.jo'], ['Admin', 'admin@eatease.jo']].map(([r, e]) => (
+            {[['Shopper', 'lina@example.com'], ['Supermarket', 'manager@carrefour.jo']].map(([r, e]) => (
               <button type="button" className="chip" key={e} onClick={() => setForm({ email: e, password: 'Password123!' })}>{r}</button>
             ))}
           </div>

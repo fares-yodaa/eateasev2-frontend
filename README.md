@@ -23,9 +23,9 @@ npm run build            # production build in dist/
 npm test
 ```
 
-In production set `VITE_API_URL` to the deployed API origin (for example `https://eatease-api.onrender.com`) and add the front-end URL to the API's `CORS_ORIGIN`.
+In production set `VITE_API_URL` to the deployed API origin (for example `https://eatease-api.vercel.app`) and add the front-end URL to the API's `CORS_ORIGIN`.
 
-Demo accounts (password `Password123!`): `lina@example.com` (shopper), `manager@carrefour.jo` (supermarket), `admin@eatease.jo` (admin). The sign-in page has one-click demo buttons.
+Demo accounts (password `Password123!`): `lina@example.com` (shopper), `manager@carrefour.jo` (supermarket), `admin@eatease.jo` (admin). The sign-in page has one-click buttons for the shopper and supermarket accounts.
 
 ## Features
 
